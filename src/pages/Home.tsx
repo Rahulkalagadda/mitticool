@@ -12,6 +12,7 @@ import awardImg5 from "@/assets/achivements-and-awards-image-9-1.jpg";
 import { ArrowRight, Leaf, ShieldCheck, Snowflake, Star, Globe, Award, Heart } from "lucide-react";
 import Carousel, { CarouselItem } from "@/components/Carousel";
 import { FiAward, FiGlobe, FiHeart, FiStar } from "react-icons/fi";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const achievements: CarouselItem[] = [
   {
@@ -65,6 +66,7 @@ const testimonials = [
 
 export default function Home() {
   const featured = products.filter((p) => p.featured).slice(0, 6);
+  const isMobile = useIsMobile();
 
   return (
     <div>
@@ -261,10 +263,10 @@ export default function Home() {
           </div>
           
           <Reveal animation="scale-up" delay={200}>
-            <div className="flex justify-center items-center h-[400px] md:h-[650px]">
+            <div className="flex justify-center items-center h-[450px] md:h-[700px]">
               <Carousel 
                 items={achievements}
-                baseWidth={window.innerWidth < 768 ? 280 : 480}
+                baseWidth={isMobile ? 320 : 750}
                 autoplay={true}
                 autoplayDelay={6000}
                 pauseOnHover={true}

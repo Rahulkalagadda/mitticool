@@ -74,7 +74,7 @@ function CarouselItem({ item, index, itemWidth, round, trackItemOffset, x, trans
       } overflow-hidden cursor-grab active:cursor-grabbing`}
       style={{
         width: itemWidth,
-        height: round ? itemWidth : (window.innerWidth < 768 ? '420px' : '540px'),
+        height: round ? itemWidth : (window.innerWidth < 768 ? '420px' : '600px'),
         rotateY: rotateY,
         ...(round && { borderRadius: '50%' })
       }}
@@ -82,7 +82,7 @@ function CarouselItem({ item, index, itemWidth, round, trackItemOffset, x, trans
     >
       {item.image && (
         <div className="absolute inset-0 z-0">
-          <img src={item.image} alt={item.title} className="h-full w-full object-cover opacity-20 group-hover:scale-110 transition-transform duration-700" />
+          <img src={item.image} alt={item.title} className="h-full w-full object-cover object-top opacity-20 group-hover:scale-110 transition-transform duration-700" />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/40 to-background" />
         </div>
       )}
@@ -100,7 +100,7 @@ function CarouselItem({ item, index, itemWidth, round, trackItemOffset, x, trans
         
         {item.image && (
           <div className="mt-auto h-32 md:h-48 w-full overflow-hidden rounded-2xl border border-border/50">
-             <img src={item.image} alt="" className="h-full w-full object-cover" />
+             <img src={item.image} alt="" className="h-full w-full object-cover object-top" />
           </div>
         )}
       </div>
