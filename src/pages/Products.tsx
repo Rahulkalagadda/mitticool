@@ -70,36 +70,39 @@ export default function ProductsPage() {
 
       <section className="mx-auto max-w-7xl px-6">
         {/* Filters */}
-        <div className="sticky top-[72px] z-30 -mx-6 mb-10 border-y border-border bg-background/85 px-6 py-4 backdrop-blur-lg">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-wrap items-center gap-2">
-              {cats.map((c) => (
-                <button
-                  key={c}
-                  onClick={() => updateSearch({ category: c })}
-                  className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
-                    category === c
-                      ? "border-[var(--clay)] bg-[var(--clay)] text-[var(--cream)]"
-                      : "border-border text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {c}
-                </button>
-              ))}
+        <div className="sticky top-[64px] md:top-[72px] z-30 -mx-6 mb-10 border-y border-border bg-background/85 px-6 py-4 backdrop-blur-lg">
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            {/* Category Scrollable List */}
+            <div className="flex-1 overflow-x-auto scrollbar-hide md:overflow-visible">
+              <div className="flex items-center gap-2 pb-2 md:pb-0 md:flex-wrap">
+                {cats.map((c) => (
+                  <button
+                    key={c}
+                    onClick={() => updateSearch({ category: c })}
+                    className={`whitespace-nowrap rounded-full border px-5 py-2 text-sm font-medium transition-all duration-300 ${
+                      category === c
+                        ? "border-[var(--clay)] bg-[var(--clay)] text-[var(--cream)] shadow-md"
+                        : "border-border bg-background text-muted-foreground hover:border-[var(--clay)] hover:text-[var(--clay)]"
+                    }`}
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-3 w-full md:w-auto">
               <select
                 value={capacity}
                 onChange={(e) => updateSearch({ capacity: e.target.value })}
-                className="rounded-full border border-border bg-background px-4 py-1.5 text-sm text-foreground outline-none focus:ring-2 focus:ring-[var(--clay)]/30"
+                className="flex-1 md:flex-none rounded-full border border-border bg-background px-4 py-1.5 text-sm text-foreground outline-none focus:ring-2 focus:ring-[var(--clay)]/30 min-w-[120px]"
               >
                 {capacityBuckets.map((b) => (
                   <option key={b} value={b}>{b === "All" ? "All capacities" : b}</option>
                 ))}
               </select>
 
-              <div className="relative">
+              <div className="relative flex-1 md:flex-none">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <input
                   type="search"
@@ -109,7 +112,7 @@ export default function ProductsPage() {
                     setQuery(e.target.value);
                     updateSearch({ q: e.target.value });
                   }}
-                  className="w-48 rounded-full border border-border bg-background pl-9 pr-9 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[var(--clay)]/30"
+                  className="w-full md:w-48 rounded-full border border-border bg-background pl-9 pr-9 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[var(--clay)]/30"
                 />
                 {query && (
                   <button

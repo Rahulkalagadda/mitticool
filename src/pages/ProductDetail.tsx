@@ -88,16 +88,16 @@ export default function ProductDetail() {
 
         <div className="animate-[fade-up_0.7s_ease-out_both]">
           <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{product.category}</p>
-          <h1 className="mt-3 font-serif text-4xl md:text-5xl lg:text-6xl text-balance">{product.name}</h1>
+          <h1 className="mt-3 font-serif text-3xl md:text-5xl lg:text-6xl text-balance">{product.name}</h1>
           
           {/* Rating & Stock */}
-          <div className="mt-4 flex items-center gap-4">
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
             <div className="flex items-center gap-1">
               <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
               <span className="text-sm font-medium">{mockRating}</span>
               <span className="text-sm text-muted-foreground">({mockReviews} reviews)</span>
             </div>
-            <span className="text-muted-foreground">|</span>
+            <span className="hidden sm:inline text-muted-foreground">|</span>
             {inStock ? (
               <span className="text-sm font-medium text-green-600">In Stock</span>
             ) : (
@@ -106,9 +106,9 @@ export default function ProductDetail() {
           </div>
 
           {/* Price */}
-          <p className="mt-6 text-3xl font-medium text-foreground">₹{mockPrice.toLocaleString()}</p>
+          <p className="mt-6 text-2xl md:text-3xl font-medium text-foreground">₹{mockPrice.toLocaleString()}</p>
           
-          <p className="mt-5 text-lg text-muted-foreground text-balance">{product.description}</p>
+          <p className="mt-4 text-base md:mt-5 md:text-lg text-muted-foreground text-balance">{product.description}</p>
 
           <div className="mt-8 border-t border-border pt-8">
             <p className="mb-3 text-xs uppercase tracking-[0.18em] text-foreground font-medium">Capacity / Size</p>
@@ -130,11 +130,11 @@ export default function ProductDetail() {
           </div>
 
           {/* CTA */}
-          <div className="mt-10 flex gap-4">
-            <div className="flex items-center border border-border rounded-full bg-background px-2">
-              <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="w-8 h-10 flex items-center justify-center text-muted-foreground hover:text-foreground">-</button>
-              <span className="w-8 text-center font-medium">{quantity}</span>
-              <button onClick={() => setQuantity(quantity + 1)} className="w-8 h-10 flex items-center justify-center text-muted-foreground hover:text-foreground">+</button>
+          <div className="mt-10 flex flex-col sm:flex-row gap-4">
+            <div className="flex items-center justify-between border border-border rounded-full bg-background px-4 py-2 sm:py-0">
+              <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="w-8 h-10 flex items-center justify-center text-muted-foreground hover:text-foreground text-xl font-medium">-</button>
+              <span className="w-12 text-center font-medium">{quantity}</span>
+              <button onClick={() => setQuantity(quantity + 1)} className="w-8 h-10 flex items-center justify-center text-muted-foreground hover:text-foreground text-xl font-medium">+</button>
             </div>
             <button
               className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground transition-all hover:bg-[var(--clay-deep)] hover:gap-3 shadow-md"

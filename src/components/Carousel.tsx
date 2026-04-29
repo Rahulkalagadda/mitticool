@@ -74,7 +74,7 @@ function CarouselItem({ item, index, itemWidth, round, trackItemOffset, x, trans
       } overflow-hidden cursor-grab active:cursor-grabbing`}
       style={{
         width: itemWidth,
-        height: round ? itemWidth : '540px',
+        height: round ? itemWidth : (window.innerWidth < 768 ? '420px' : '540px'),
         rotateY: rotateY,
         ...(round && { borderRadius: '50%' })
       }}
@@ -87,19 +87,19 @@ function CarouselItem({ item, index, itemWidth, round, trackItemOffset, x, trans
         </div>
       )}
       
-      <div className="relative z-10 w-full p-8 flex flex-col h-full justify-between">
-        <div className="flex flex-col gap-6">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--clay)] shadow-lg shadow-[var(--clay)]/20">
-            {item.icon}
+      <div className="relative z-10 w-full p-6 md:p-8 flex flex-col h-full justify-between">
+        <div className="flex flex-col gap-4 md:gap-6">
+          <span className="flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-2xl bg-[var(--clay)] shadow-lg shadow-[var(--clay)]/20">
+            {React.cloneElement(item.icon as React.ReactElement<any>, { className: "h-4 w-4 md:h-5 md:w-5 text-white" })}
           </span>
-          <div className="space-y-3">
-            <h3 className="font-serif text-3xl leading-tight text-foreground">{item.title}</h3>
-            <p className="text-base text-muted-foreground leading-relaxed">{item.description}</p>
+          <div className="space-y-2 md:space-y-3">
+            <h3 className="font-serif text-2xl md:text-3xl leading-tight text-foreground">{item.title}</h3>
+            <p className="text-sm md:text-base text-muted-foreground leading-relaxed line-clamp-3 md:line-clamp-none">{item.description}</p>
           </div>
         </div>
         
         {item.image && (
-          <div className="mt-auto h-48 w-full overflow-hidden rounded-2xl border border-border/50">
+          <div className="mt-auto h-32 md:h-48 w-full overflow-hidden rounded-2xl border border-border/50">
              <img src={item.image} alt="" className="h-full w-full object-cover" />
           </div>
         )}

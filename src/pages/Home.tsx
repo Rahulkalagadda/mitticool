@@ -76,38 +76,38 @@ export default function Home() {
               <span className="text-xs font-bold uppercase tracking-[0.3em] text-[var(--clay)]">
                 Authentic Terracotta Since 2005
               </span>
-              <h1 className="mt-8 font-serif text-5xl leading-[1.05] tracking-tight text-foreground md:text-7xl">
+              <h1 className="mt-8 font-serif text-4xl leading-[1.1] tracking-tight text-foreground md:text-7xl">
                 The Soul <br />
                 <span className="italic text-[var(--clay-deep)]">of the Soil.</span>
               </h1>
-              <p className="mt-8 max-w-lg text-lg text-muted-foreground leading-relaxed">
+              <p className="mt-6 max-w-lg text-base text-muted-foreground leading-relaxed md:mt-8 md:text-lg">
                 Mitticool brings you the ancient wisdom of clay, reimagined for the modern home. Hand-thrown by rural women artisans, our zero-electricity refrigerators and cookware preserve the natural essence of life.
               </p>
-              <div className="mt-10 flex flex-wrap items-center gap-6">
+              <div className="mt-8 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 md:mt-10">
                 <Link
                   to="/products"
-                  className="rounded-full bg-[var(--clay)] px-10 py-5 text-base font-semibold text-[var(--cream)] shadow-lg transition-transform hover:-translate-y-1 hover:shadow-xl active:scale-95"
+                  className="w-full sm:w-auto text-center rounded-full bg-[var(--clay)] px-10 py-5 text-base font-semibold text-[var(--cream)] shadow-lg transition-transform hover:-translate-y-1 hover:shadow-xl active:scale-95"
                 >
                   Shop the Collection
                 </Link>
-                <Link to="/about" className="text-sm font-medium uppercase tracking-widest text-foreground underline underline-offset-8 hover:text-[var(--clay)] transition-colors">
+                <Link to="/about" className="text-sm font-medium uppercase tracking-widest text-foreground underline underline-offset-8 hover:text-[var(--clay)] transition-colors py-2">
                   Our Story
                 </Link>
               </div>
             </div>
 
             {/* Grounded Stats */}
-            <div className="mt-20 grid grid-cols-3 gap-8 border-t border-border/50 pt-10">
-              <div>
-                <p className="text-2xl font-serif text-foreground">500+</p>
+            <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 gap-6 border-t border-border/50 pt-8 md:mt-20 md:gap-8 md:pt-10">
+              <div className="flex flex-col">
+                <p className="text-xl md:text-2xl font-serif text-foreground">500+</p>
                 <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold">Artisans Empowered</p>
               </div>
-              <div>
-                <p className="text-2xl font-serif text-foreground">0 Watt</p>
+              <div className="flex flex-col">
+                <p className="text-xl md:text-2xl font-serif text-foreground">0 Watt</p>
                 <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold">Electricity Used</p>
               </div>
-              <div>
-                <p className="text-2xl font-serif text-foreground">Global</p>
+              <div className="flex flex-col col-span-2 sm:col-span-1 border-t border-border/20 pt-4 sm:border-0 sm:pt-0">
+                <p className="text-xl md:text-2xl font-serif text-foreground">Global</p>
                 <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold">Innovation Award</p>
               </div>
             </div>
@@ -138,18 +138,18 @@ export default function Home() {
           {[
             "National Award Winner", "Forbes Featured", "BBC Innovation", "Make in India", "UNESCO Recognition", "Presidential Award"
           ].map((item, i) => (
-            <div key={i} className="flex items-center mx-12 grayscale opacity-40 hover:opacity-100 transition-opacity">
-              <span className="font-serif text-xl tracking-wide">{item}</span>
-              <div className="ml-12 h-1 w-1 rounded-full bg-border" />
+            <div key={i} className="flex items-center mx-6 md:mx-12 grayscale opacity-40 hover:opacity-100 transition-opacity">
+              <span className="font-serif text-lg md:text-xl tracking-wide">{item}</span>
+              <div className="ml-6 md:ml-12 h-1 w-1 rounded-full bg-border" />
             </div>
           ))}
           {/* Duplicate for seamless loop */}
           {[
             "National Award Winner", "Forbes Featured", "BBC Innovation", "Make in India", "UNESCO Recognition", "Presidential Award"
           ].map((item, i) => (
-            <div key={`dup-${i}`} className="flex items-center mx-12 grayscale opacity-40">
-              <span className="font-serif text-xl tracking-wide">{item}</span>
-              <div className="ml-12 h-1 w-1 rounded-full bg-border" />
+            <div key={`dup-${i}`} className="flex items-center mx-6 md:mx-12 grayscale opacity-40">
+              <span className="font-serif text-lg md:text-xl tracking-wide">{item}</span>
+              <div className="ml-6 md:ml-12 h-1 w-1 rounded-full bg-border" />
             </div>
           ))}
         </div>
@@ -200,7 +200,7 @@ export default function Home() {
       <section className="relative py-32 overflow-hidden">
         <div className="mx-auto max-w-7xl px-6">
           <div className="relative">
-            <div className="absolute -left-20 -top-20 text-[20rem] font-serif text-[var(--clay)] opacity-[0.03] select-none">Soil</div>
+            <div className="absolute -left-10 -top-10 text-[10rem] md:-left-20 md:-top-20 md:text-[20rem] font-serif text-[var(--clay)] opacity-[0.03] select-none">Soil</div>
             <div className="grid items-start gap-16 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <Reveal animation="scale-up">
@@ -216,11 +216,11 @@ export default function Home() {
               <div className="lg:col-span-7 lg:pt-12">
                 <Reveal animation="fade-up">
                   <span className="text-[var(--clay)] font-bold uppercase tracking-widest text-xs">The Visionary</span>
-                  <h2 className="mt-4 font-serif text-4xl md:text-6xl text-foreground">
+                  <h2 className="mt-4 font-serif text-3xl md:text-6xl text-foreground">
                     Mansukhbhai <br />
                     <span className="italic text-[var(--clay-deep)]">Prajapati.</span>
                   </h2>
-                  <div className="mt-10 space-y-6 text-xl text-muted-foreground font-light leading-relaxed">
+                  <div className="mt-8 space-y-4 md:mt-10 md:space-y-6 text-base md:text-xl text-muted-foreground font-light leading-relaxed">
                     <p>
                       "Every piece of clay has a story. In my village, we don't just shape pots; we shape a legacy that breathes with the earth."
                     </p>
@@ -261,10 +261,10 @@ export default function Home() {
           </div>
           
           <Reveal animation="scale-up" delay={200}>
-            <div className="flex justify-center items-center h-[650px]">
+            <div className="flex justify-center items-center h-[400px] md:h-[650px]">
               <Carousel 
                 items={achievements}
-                baseWidth={480}
+                baseWidth={window.innerWidth < 768 ? 280 : 480}
                 autoplay={true}
                 autoplayDelay={6000}
                 pauseOnHover={true}

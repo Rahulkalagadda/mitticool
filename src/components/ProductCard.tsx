@@ -5,7 +5,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       to={`/products/${product.slug}`}
-      className="group block border border-transparent hover:border-border rounded-3xl transition-all duration-500 p-4 -m-4 bg-transparent hover:bg-white/50"
+      className="group block border border-transparent hover:border-border rounded-3xl transition-all duration-500 p-3 -m-3 md:p-4 md:-m-4 bg-transparent hover:bg-white/50"
     >
       <div className="relative overflow-hidden rounded-2xl bg-[var(--sand)]/20 aspect-[4/5]">
         <img
